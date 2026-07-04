@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>Любимая ❤️ — для тебя</title>
+<meta name="description" content="Маленькая волшебная вселенная, которую я собрал только для тебя." />
+<meta name="theme-color" content="#1a0620" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===================== CUSTOM CURSOR ===================== -->
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="cursor-dot" id="cursorDot">💗</div>
+
+<!-- ===================== CANVAS LAYERS ===================== -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- ===================== PRELOADER ===================== -->
+<section class="preloader" id="preloader">
+  <div class="preloader-inner">
+    <div class="preloader-mascot">🧸💗🐰</div>
+    <p class="preloader-text">зажигаю звёзды и завариваю какао<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
+    <div class="preloader-bar"><div class="preloader-bar-fill" id="preloaderFill"></div></div>
+  </div>
+</section>
+
+<!-- ===================== PROGRESS INDICATOR ===================== -->
+<div class="scene-progress" id="sceneProgress">
+  <div class="scene-progress-fill" id="sceneProgressFill"></div>
+</div>
+
+<!-- ===================== SOUND TOGGLE ===================== -->
+<button class="floating-control sound-toggle" id="soundToggle" aria-label="звук">
+  <svg viewBox="0 0 24 24" class="icon-on"><path d="M3 10v4h4l5 5V5L7 10H3z"/><path d="M16.5 12a4.5 4.5 0 0 0-2.5-4v8a4.49 4.49 0 0 0 2.5-4z"/><path d="M14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z"/></svg>
+  <svg viewBox="0 0 24 24" class="icon-off" style="display:none"><path d="M3 10v4h4l5 5V5L7 10H3z"/><line x1="16" y1="9" x2="22" y2="15" stroke="currentColor" stroke-width="1.6"/><line x1="22" y1="9" x2="16" y2="15" stroke="currentColor" stroke-width="1.6"/></svg>
+</button>
+
+<main id="mainContent">
+
+<!-- ===================== SCENE 1 — WELCOME ===================== -->
+<section class="scene scene-hero" id="scene-1" data-scene="1">
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+  <div class="blob blob-c"></div>
+  <div class="stars-layer"></div>
+  <div class="scene-content">
+    <span class="eyebrow reveal-up">✨ персональная страница · только для одного человека ✨</span>
+    <div class="hero-mascot reveal-up">
+      <span class="mascot-piece m1">🧸</span>
+      <span class="mascot-heart">💗</span>
+      <span class="mascot-piece m2">🐰</span>
+    </div>
+    <h1 class="hero-title reveal-up">
+      <span class="hero-title-line">Любимая</span>
+      <span class="hero-title-heart">❤️</span>
+    </h1>
+    <p class="hero-sub reveal-up">Я приготовил тебе кое-что тёплое и немного волшебное.</p>
+    <p class="hero-sub-small reveal-up">Внутри — письма, мини-игры, сюрпризы и целая маленькая галактика чувств. Листай вниз, когда будешь готова 🍓</p>
+    <button class="btn btn-primary reveal-up" id="startBtn">
+      <span>начать путешествие</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <div class="scroll-hint">
+    <span>вниз</span>
+    <div class="scroll-hint-line"></div>
+  </div>
+</section>
+
+<!-- ===================== SCENE 2 — GALAXY HEART (signature scene) ===================== -->
+<section class="scene scene-galaxy" id="scene-2" data-scene="2">
+  <div class="sticker sticker-1">🐻</div>
+  <div class="sticker sticker-2">🐇</div>
+  <div class="scene-content wide">
+    <p class="scene-eyebrow reveal-up">01 · место, где живёт моё чувство</p>
+    <h2 class="scene-title reveal-up">Целая галактика — и в центре её ты</h2>
+    <p class="scene-desc reveal-up">Если бы можно было нарисовать, как сильно я тебя люблю, это выглядело бы примерно так.</p>
+
+    <div class="galaxy-wrap reveal-up">
+      <canvas id="galaxyCanvas" class="galaxy-canvas"></canvas>
+      <div class="orbit-ring" id="orbitRing">
+        <span class="orbit-word" style="--angle:0deg">я тебя люблю</span>
+        <span class="orbit-word" style="--angle:45deg">моё чудо</span>
+        <span class="orbit-word" style="--angle:90deg">навсегда</span>
+        <span class="orbit-word" style="--angle:135deg">ты и я</span>
+        <span class="orbit-word" style="--angle:180deg">мой дом</span>
+        <span class="orbit-word" style="--angle:225deg">моё сердце</span>
+        <span class="orbit-word" style="--angle:270deg">любимая</span>
+        <span class="orbit-word" style="--angle:315deg">бесконечно</span>
+      </div>
+    </div>
+    <p class="galaxy-caption reveal-up">каждая точка света здесь — маленький момент, за который я тебе благодарен</p>
+  </div>
+</section>
+
+<!-- ===================== SCENE 3 — MAGIC INTRO / TYPING ===================== -->
+<section class="scene scene-typing" id="scene-3" data-scene="3">
+  <div class="typing-glow"></div>
+  <div class="sticker sticker-3">✨</div>
+  <div class="sticker sticker-4">🍯</div>
+  <div class="scene-content narrow">
+    <p class="scene-eyebrow reveal-up">02 · перед тем как начать</p>
+    <h2 class="typing-text" id="typingText"></h2>
+    <span class="typing-cursor" id="typingCursor">|</span>
+  </div>
+</section>
+
+<!-- ===================== SCENE 4 — ENVELOPE ===================== -->
+<section class="scene scene-envelope" id="scene-4" data-scene="4">
+  <div class="scene-content">
+    <p class="scene-eyebrow reveal-up">03 · письмо</p>
+    <h2 class="scene-title reveal-up">Тебе пришло письмо 💌</h2>
+    <p class="scene-desc reveal-up">Никто ещё его не открывал. Оно ждало именно тебя.</p>
+
+    <div class="envelope-wrap reveal-up" id="envelopeWrap">
+      <div class="envelope" id="envelope">
+        <div class="envelope-back"></div>
+        <div class="envelope-letter" id="envelopeLetter">
+          <p class="letter-line">Любимая ❤️,</p>
+          <p class="letter-line">если ты читаешь это — значит, у тебя получилось. Значит, ты открыла что-то, что я делал с мыслями только о тебе.</p>
+          <p class="letter-line">Дальше будет ещё немного волшебства. Просто дыши спокойно, улыбайся и иди за мной 🐾</p>
+        </div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-front"></div>
+        <div class="envelope-seal" id="envelopeSeal">
+          <span>❤</span>
+        </div>
+      </div>
+      <p class="envelope-hint" id="envelopeHint">нажми на конверт</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SCENE 5 — LOVE MESSAGE ===================== -->
+<section class="scene scene-message" id="scene-5" data-scene="5">
+  <div class="sticker sticker-5">🍓</div>
+  <div class="scene-content narrow">
+    <p class="scene-eyebrow reveal-up">04 · то, что я чувствую</p>
+    <h2 class="message-title reveal-up">Ты — самое тёплое место, которое у меня есть</h2>
+    <p class="message-text reveal-up">
+      Со всеми остальными я где-то стараюсь, подбираю слова, держу лицо. С тобой — нет.
+      С тобой можно быть уставшим, смешным, немного нелепым — и знать, что ничего не изменится.
+      Это редкость. Я это ценю больше, чем успеваю показать.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== SCENE 6 — REASONS WHY I LOVE YOU ===================== -->
+<section class="scene scene-reasons" id="scene-6" data-scene="6">
+  <div class="scene-content wide">
+    <p class="scene-eyebrow reveal-up">05 · немного причин</p>
+    <h2 class="scene-title reveal-up">Почему именно ты 🌸</h2>
+    <p class="scene-desc reveal-up">Их на самом деле гораздо больше. Вот только несколько — переворачивай карточки.</p>
+
+    <div class="reasons-grid" id="reasonsGrid">
+      <div class="reason-card reveal-up" data-flip>
+        <div class="reason-card-inner">
+          <div class="reason-card-front"><span class="reason-icon">👂</span><p>За то, как ты умеешь слушать</p></div>
+          <div class="reason-card-back"><p>Ты правда слышишь, а не просто ждёшь своей очереди говорить. Рядом с тобой я чувствую себя понятым.</p></div>
+        </div>
+      </div>
+      <div class="reason-card reveal-up" data-flip>
+        <div class="reason-card-inner">
+          <div class="reason-card-front"><span class="reason-icon">😄</span><p>За твой смех</p></div>
+          <div class="reason-card-back"><p>Он у тебя настоящий, без фильтров. Я мог бы слушать его бесконечно и не устать.</p></div>
+        </div>
+      </div>
+      <div class="reason-card reveal-up" data-flip>
+        <div class="reason-card-inner">
+          <div class="reason-card-front"><span class="reason-icon">🤍</span><p>За заботу, о которой ты молчишь</p></div>
+          <div class="reason-card-back"><p>Ты часто делаешь добрые вещи тихо, не ради благодарности. Я всё замечаю, даже если не всегда говорю.</p></div>
+        </div>
+      </div>
+      <div class="reason-card reveal-up" data-flip>
+        <div class="reason-card-inner">
+          <div class="reason-card-front"><span class="reason-icon">🦋</span><p>За характер</p></div>
+          <div class="reason-card-back"><p>Ты умеешь быть мягкой и сильной одновременно. Это редкое сочетание, и оно твоё.</p></div>
+        </div>
+      </div>
+      <div class="reason-card reveal-up" data-flip>
+        <div class="reason-card-inner">
+          <div class="reason-card-front"><span class="reason-icon">🌙</span><p>За обычные вечера</p></div>
+          <div class="reason-card-back"><p>Даже самый простой вечер с тобой лучше многих особенных событий без тебя.</p></div>
+        </div>
+      </div>
+      <div class="reason-card reveal-up" data-flip>
+        <div class="reason-card-inner">
+          <div class="reason-card-front"><span class="reason-icon">✨</span><p>За то, что ты — это ты</p></div>
+          <div class="reason-card-back"><p>Без объяснений. Просто ты — уже достаточная причина.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SCENE 7 — FUNNY MOMENT ===================== -->
+<section class="scene scene-funny" id="scene-7" data-scene="7">
+  <div class="scene-content narrow">
+    <p class="scene-eyebrow reveal-up">06 · маленькая пауза</p>
+    <h2 class="scene-title reveal-up">Секунда без пафоса 😄</h2>
+    <p class="scene-desc reveal-up">Здесь можно просто улыбнуться. Нажимай — сообщения будут разные.</p>
+
+    <div class="funny-box reveal-up">
+      <div class="funny-display" id="funnyDisplay">нажми на пончик, чтобы получить сообщение</div>
+      <button class="funny-heart-btn" id="funnyHeartBtn" aria-label="получить сообщение">
+        <span class="funny-heart-emoji">🍩</span>
+      </button>
+      <p class="funny-counter">сообщений получено: <span id="funnyCount">0</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SCENE 8 — LOVE COUNTER ===================== -->
+<section class="scene scene-counter" id="scene-8" data-scene="8">
+  <div class="scene-content">
+    <p class="scene-eyebrow reveal-up">07 · время с тобой</p>
+    <h2 class="scene-title reveal-up">Каждая секунда — тоже считается ⏳</h2>
+    <p class="scene-desc reveal-up">С момента, как я открыл для тебя эту страницу, прошло:</p>
+
+    <div class="counter-grid reveal-up">
+      <div class="counter-cell"><span class="counter-num" id="cDays">00</span><span class="counter-label">дней</span></div>
+      <div class="counter-cell"><span class="counter-num" id="cHours">00</span><span class="counter-label">часов</span></div>
+      <div class="counter-cell"><span class="counter-num" id="cMins">00</span><span class="counter-label">минут</span></div>
+      <div class="counter-cell"><span class="counter-num" id="cSecs">00</span><span class="counter-label">секунд</span></div>
+    </div>
+    <p class="counter-note reveal-up">а сколько будет ещё — знаем только мы с тобой 🐾</p>
+  </div>
+</section>
+
+<!-- ===================== SCENE 9 — LOVE LANGUAGE QUIZ ===================== -->
+<section class="scene scene-quiz" id="scene-9" data-scene="9">
+  <div class="sticker sticker-6">🎀</div>
+  <div class="scene-content narrow">
+    <p class="scene-eyebrow reveal-up">08 · мини-игра</p>
+    <h2 class="scene-title reveal-up">Какая ты сегодня? 🌷</h2>
+    <p class="scene-desc reveal-up">Выбери, что ближе всего — а я угадаю, что тебе сейчас нужнее всего от меня.</p>
+
+    <div class="quiz-box reveal-up" id="quizBox">
+      <div class="quiz-options">
+        <button class="quiz-option" data-result="Кажется, тебе сейчас нужны крепкие объятия и тишина рядом. Обещаю, я умею и то, и другое 🤍">🫂 хочу обнимашек</button>
+        <button class="quiz-option" data-result="Похоже, тебе нужно немного повеселиться и посмеяться от души. Заказывай мемы и плохие шутки — я готов 😄">😆 хочу посмеяться</button>
+        <button class="quiz-option" data-result="Тебе нужен спокойный вечер, плед и что-то вкусное. Идеально — с тобой на диване и без телефонов 🍫">🛋️ хочу уюта</button>
+        <button class="quiz-option" data-result="Тебе хочется чего-то нового и вдохновляющего. Значит, пора планировать маленькое приключение вдвоём 🌍">🚀 хочу приключение</button>
+      </div>
+      <div class="quiz-result" id="quizResult"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SCENE 10 — HEART RAIN ===================== -->
+<section class="scene scene-rain" id="scene-10" data-scene="10">
+  <div class="scene-content">
+    <p class="scene-eyebrow reveal-up">09 · дождь из нежности</p>
+    <h2 class="scene-title reveal-up">Пусть их будет много 🌈</h2>
+    <p class="scene-desc reveal-up">Нажми на кнопку — и запусти маленький ливень из сердечек и звёздочек.</p>
+    <button class="btn btn-secondary reveal-up" id="rainBtn">
+      <span>запустить дождь</span> 🌧️💗
+    </button>
+  </div>
+</section>
+
+<!-- ===================== SCENE 11 — NIGHT SKY / WISH ===================== -->
+<section class="scene scene-wish" id="scene-11" data-scene="11">
+  <div class="wish-sky" id="wishSky"></div>
+  <div class="scene-content">
+    <p class="scene-eyebrow reveal-up">10 · загадай желание</p>
+    <h2 class="scene-title reveal-up">Одна звезда — одно желание ⭐</h2>
+    <p class="scene-desc reveal-up">Коснись неба в любом месте — и запустишь падающую звезду.</p>
+    <p class="wish-hint reveal-up">✦ нажимай в любом месте этого блока ✦</p>
+  </div>
+</section>
+
+<!-- ===================== SCENE 12 — GIFT BOX ===================== -->
+<section class="scene scene-gift" id="scene-12" data-scene="12">
+  <div class="sticker sticker-7">🎈</div>
+  <div class="scene-content">
+    <p class="scene-eyebrow reveal-up">11 · сюрприз</p>
+    <h2 class="scene-title reveal-up">Для тебя есть подарок 🎁</h2>
+    <p class="scene-desc reveal-up">Нажми на коробку — и открой то, что внутри.</p>
+
+    <div class="gift-wrap reveal-up" id="giftWrap">
+      <div class="gift-box" id="giftBox">
+        <div class="gift-lid" id="giftLid">🎀</div>
+        <div class="gift-body">🎁</div>
+      </div>
+      <p class="gift-hint" id="giftHint">нажми на подарок</p>
+      <div class="gift-content" id="giftContent">
+        <div class="gift-content-inner">
+          <p>Внутри — не вещь, а обещание: в следующий раз, когда мы будем вместе, я устрою тебе настоящий, невиртуальный сюрприз. Считай это распиской 💌</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SCENE 13 — PROMISE ===================== -->
+<section class="scene scene-promise" id="scene-13" data-scene="13">
+  <div class="scene-content narrow">
+    <p class="scene-eyebrow reveal-up">12 · обещание</p>
+    <h2 class="scene-title reveal-up">То, что я обещаю не на словах 🤍</h2>
+    <div class="promise-list">
+      <div class="promise-item reveal-up">
+        <span class="promise-icon">🌷</span>
+        <p>Быть рядом не только тогда, когда это легко</p>
+      </div>
+      <div class="promise-item reveal-up">
+        <span class="promise-icon">🌷</span>
+        <p>Слышать тебя, даже когда ты молчишь</p>
+      </div>
+      <div class="promise-item reveal-up">
+        <span class="promise-icon">🌷</span>
+        <p>Беречь то тёплое, что есть между нами</p>
+      </div>
+      <div class="promise-item reveal-up">
+        <span class="promise-icon">🌷</span>
+        <p>Расти рядом с тобой, а не вместо тебя</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SCENE 14 — INFINITY ===================== -->
+<section class="scene scene-infinity" id="scene-14" data-scene="14">
+  <div class="scene-content">
+    <p class="scene-eyebrow reveal-up">13 · бесконечность</p>
+    <h2 class="scene-title reveal-up">Столько, сколько получится ♾️</h2>
+    <div class="infinity-wrap reveal-up">
+      <svg class="infinity-svg" viewBox="0 0 300 150">
+        <path id="infinityPath" d="M75,75 C75,30 130,30 150,75 C170,120 225,120 225,75 C225,30 170,30 150,75 C130,120 75,120 75,75 Z" />
+      </svg>
+      <div class="infinity-glow-dot" id="infinityDot"></div>
+    </div>
+    <p class="scene-desc reveal-up">Не обещаю вечность — она слишком большое слово. Но обещаю не останавливаться первым.</p>
+  </div>
+</section>
+
+<!-- ===================== SCENE 15 — SECRET BUTTON / EASTER EGG ===================== -->
+<section class="scene scene-secret" id="scene-15" data-scene="15">
+  <div class="scene-content narrow">
+    <p class="scene-eyebrow reveal-up">14 · маленький секрет</p>
+    <h2 class="scene-title reveal-up">Здесь что-то спрятано 🐣</h2>
+    <p class="scene-desc reveal-up">Не всё видно сразу. Иногда нужно просто быть внимательной.</p>
+    <button class="secret-btn reveal-up" id="secretBtn">?</button>
+    <div class="secret-reveal" id="secretReveal">
+      <div class="secret-reveal-inner">
+        <p>Если ты нашла эту кнопку — вот честный бонус: ты для меня не «одна из», а единственная в своём роде. И это не комплимент для страницы, это просто правда.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SCENE 16 — FINAL CONFESSION ===================== -->
+<section class="scene scene-confession" id="scene-16" data-scene="16">
+  <div class="confession-glow"></div>
+  <div class="scene-content narrow">
+    <p class="scene-eyebrow reveal-up">15 · главное</p>
+    <h2 class="confession-title reveal-up">Я люблю тебя.</h2>
+    <p class="confession-text reveal-up">
+      Не за что-то одно и не «несмотря на». Просто люблю — так же естественно, как дышу.
+      Ты стала частью того, как я вижу свой день, свои планы, своё «дом».
+      Спасибо, что ты есть. Спасибо, что это — ты.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== SCENE 17 — HEART GENERATOR ===================== -->
+<section class="scene scene-generator" id="scene-17" data-scene="17">
+  <div class="scene-content">
+    <p class="scene-eyebrow reveal-up">16 · для тебя</p>
+    <h2 class="scene-title reveal-up">Нажимай — сколько захочешь</h2>
+    <p class="scene-desc reveal-up">Каждое нажатие — маленький взрыв нежности прямо здесь.</p>
+    <button class="generator-btn reveal-up" id="generatorBtn">
+      <span>💗</span>
+    </button>
+    <p class="generator-count">создано сердец: <span id="generatorCount">0</span></p>
+  </div>
+</section>
+
+<!-- ===================== SCENE 18 — ENDING ===================== -->
+<section class="scene scene-ending" id="scene-18" data-scene="18">
+  <div class="ending-glow"></div>
+  <div class="scene-content">
+    <p class="scene-eyebrow reveal-up">финал</p>
+    <h2 class="ending-title reveal-up">Любимая ❤️</h2>
+    <p class="ending-text reveal-up">это письмо не заканчивается точкой — оно продолжается в реальности, рядом с тобой</p>
+    <div class="ending-actions reveal-up">
+      <button class="btn btn-primary" id="replayBtn">
+        <span>пройти ещё раз</span>
+      </button>
+    </div>
+    <p class="ending-signature reveal-up">с любовью, твой человек 🐻💗</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== HEART EXPLOSION LAYER ===================== -->
+<div class="explosion-layer" id="explosionLayer"></div>
+
+<!-- ===================== CONFETTI LAYER ===================== -->
+<div class="confetti-layer" id="confettiLayer"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
